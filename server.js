@@ -2,7 +2,6 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-const port = process.env.PORT || 3000;
 
 app.use(cors({origin: '*'}));
 
@@ -517,9 +516,14 @@ app.get('/api/quote', async (req, res) => {
     }
 });
 
-app.listen(port, () => {
-    console.log(`Сервер запущено на порту ${port}`);
-});
+if (require.main === module) {
+    const port = Number(process.env.PORT) || 3000;
+    app.listen(port, () => {
+        console.log(`Сервер запущено на порту ${port}`);
+    });
+}
+
+module.exports = app;
 
 /* // local endpoints:
 http://localhost:3000/api/oleksandr
